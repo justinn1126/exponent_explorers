@@ -55,9 +55,9 @@
         </div>
         <button type="submit">Submit Answers</button>
     </form>
-    <div class="result" id="result"></div>
+    <div class="result" id="result" aria-live="polite"></div>\n    <p id="bestScore" class="result">Personal best: 0/5</p>
     <script>
-        document.getElementById('quizForm').addEventListener('submit', function(e) {
+        const bestScoreEl = document.getElementById('bestScore');\n        let bestScore = Number(localStorage.getItem('exponentExplorersBest')) || 0;\n        bestScoreEl.textContent = `Personal best: ${bestScore}/5`;\n        document.getElementById('quizForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const answers = [
                 Math.pow(5, 3+4),    // 5^7 = 78125
@@ -80,7 +80,7 @@
                     output += `Question ${i+1}: Incorrect. The correct answer is ${answers[i]}<br>`;
                 }
             }
-            output += `<br>You got ${score}/5 questions correct. Well done!`;
+            output += `<br>You got ${score}/5 questions correct. Well done!`;\n            if (score > bestScore) {\n                bestScore = score;\n                localStorage.setItem('exponentExplorersBest', String(bestScore));\n                bestScoreEl.textContent = `New personal best: ${bestScore}/5`;\n            } else {\n                bestScoreEl.textContent = `Personal best: ${bestScore}/5`;\n            }
             document.getElementById('result').innerHTML = output;
         });
     </script>
